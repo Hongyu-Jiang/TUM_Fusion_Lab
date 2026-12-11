@@ -1,0 +1,538 @@
+{
+  "_id": "1cd6cfcc-efc7-42cc-b59f-75171cec3e89",
+  "properties": {},
+  "name": "Hochvolt",
+  "createdAt": "2026-01-20T18:11:04.476Z",
+  "updatedAt": "2026-01-25T02:37:38.175Z",
+  "createdBy": "HgxzNssqK6pnTWSxY",
+  "updatedBy": "HgxzNssqK6pnTWSxY",
+  "projectId": "jxdtJ4yHczFLvDKd8",
+  "categories": [],
+  "contentTree": [
+    {
+      "type": "LayerContentTreeItem",
+      "name": "OpenStreetMapLayer",
+      "layerName": "OpenStreetMapLayer(1)"
+    },
+    {
+      "type": "LayerContentTreeItem",
+      "name": "RGB20",
+      "layerName": "RGB20"
+    },
+    {
+      "type": "LayerContentTreeItem",
+      "name": "Terrain",
+      "layerName": "Terrain"
+    },
+    {
+      "type": "LayerContentTreeItem",
+      "name": "TUM_Block",
+      "layerName": "TUM_Block_New"
+    },
+    {
+      "type": "LayerContentTreeItem",
+      "name": "Slope_Analysis",
+      "layerName": "Slope_Analysis"
+    },
+    {
+      "type": "LayerContentTreeItem",
+      "name": "elevation_analysis",
+      "layerName": "elevation_analysis"
+    },
+    {
+      "type": "LayerContentTreeItem",
+      "name": "Noise_Analysis",
+      "layerName": "Noise_Analysis"
+    },
+    {
+      "type": "LayerContentTreeItem",
+      "name": "NDVI_Analysis",
+      "layerName": "NDVI_Analysis"
+    },
+    {
+      "type": "LayerContentTreeItem",
+      "name": "Service_area",
+      "layerName": "Service_area"
+    },
+    {
+      "type": "LayerContentTreeItem",
+      "name": "TUM_Transport_Nodes",
+      "layerName": "TUM_Transport_Nodes"
+    },
+    {
+      "type": "LayerContentTreeItem",
+      "name": "TUM_Pedestrain_Network",
+      "layerName": "TUM_Pedestrain_Network"
+    },
+    {
+      "type": "LayerContentTreeItem",
+      "name": "ShadowVolume_morning",
+      "layerName": "ShadowVolume_morning"
+    },
+    {
+      "type": "LayerContentTreeItem",
+      "name": "ShadowVolume_Afternoon",
+      "layerName": "ShadowVolume_Afternoon"
+    },
+    {
+      "type": "ViewpointContentTreeItem",
+      "name": "3D_View",
+      "viewpointName": "3D_View"
+    }
+  ],
+  "featureInfo": [
+    {
+      "type": "BalloonFeatureInfoView",
+      "name": "BalloonFeatureInfoView(1)",
+      "attributeKeys": [
+        "measuredHeight",
+        "storeysAboveGround"
+      ],
+      "keyMapping": {
+        "measuredHeight": "Building Height",
+        "storeysAboveGround": "Num Storeys"
+      }
+    }
+  ],
+  "flights": [],
+  "hiddenObjects": [],
+  "i18n": [],
+  "layers": [
+    {
+      "type": "OpenStreetMapLayer",
+      "name": "OpenStreetMapLayer(1)",
+      "properties": {
+        "attributions": {
+          "provider": "OpenStreetMap contributors",
+          "url": "http://www.openstreetmap.org/",
+          "year": "2026"
+        }
+      },
+      "activeOnStartup": true,
+      "zIndex": 0
+    },
+    {
+      "type": "TMSLayer",
+      "name": "RGB20",
+      "activeOnStartup": true,
+      "url": "./datasource-data/0b25bf37-88ce-43f1-bdf5-136b24a8759c/",
+      "extent": {
+        "coordinates": [
+          11.55407270415134,
+          48.13925692282129,
+          11.58183212686059,
+          48.1578337343165
+        ],
+        "projection": {
+          "type": "Projection",
+          "epsg": "EPSG:4326"
+        },
+        "type": "Extent"
+      },
+      "datasourceId": "0b25bf37-88ce-43f1-bdf5-136b24a8759c",
+      "minLevel": 13,
+      "format": "png",
+      "zIndex": 0
+    },
+    {
+      "type": "CesiumTilesetLayer",
+      "name": "TUM_Transport_Nodes",
+      "properties": {
+        "availableStyles": [
+          "node"
+        ]
+      },
+      "url": "./datasource-data/46c5dd0d-42a0-4f44-b50c-d5df4fd65db4/tileset.json",
+      "extent": {
+        "coordinates": [
+          11.557617152723651,
+          48.136596635849514,
+          11.579589797688019,
+          48.158569280813886
+        ],
+        "projection": {
+          "type": "Projection",
+          "epsg": "EPSG:4326"
+        },
+        "type": "Extent"
+      },
+      "datasourceId": "46c5dd0d-42a0-4f44-b50c-d5df4fd65db4",
+      "style": "node",
+      "tilesetOptions": {
+        "useSRGBColorFactors": true
+      },
+      "zIndex": 0
+    },
+    {
+      "type": "TMSLayer",
+      "name": "elevation_analysis",
+      "activeOnStartup": true,
+      "url": "./datasource-data/57b0aa09-2c64-42ae-b927-328d6c44deb9/",
+      "extent": {
+        "coordinates": [
+          11.56297713447364,
+          48.14766956418794,
+          11.56990878679785,
+          48.15217751040813
+        ],
+        "projection": {
+          "type": "Projection",
+          "epsg": "EPSG:4326"
+        },
+        "type": "Extent"
+      },
+      "datasourceId": "57b0aa09-2c64-42ae-b927-328d6c44deb9",
+      "minLevel": 15,
+      "maxLevel": 16,
+      "format": "png",
+      "zIndex": 0
+    },
+    {
+      "type": "TerrainLayer",
+      "name": "Terrain",
+      "activeOnStartup": true,
+      "url": "./datasource-data/c94bd4ed-1928-4ae2-a03d-2d12f8801e88/",
+      "extent": {
+        "coordinates": [
+          11.553497314453125,
+          48.13865661621094,
+          11.58233642578125,
+          48.15788269042969
+        ],
+        "projection": {
+          "type": "Projection",
+          "epsg": "EPSG:4326"
+        },
+        "type": "Extent"
+      },
+      "datasourceId": "c94bd4ed-1928-4ae2-a03d-2d12f8801e88",
+      "zIndex": 0
+    },
+    {
+      "type": "CesiumTilesetLayer",
+      "name": "ShadowVolume_morning",
+      "properties": {
+        "availableStyles": [
+          "highlight",
+          "shadow morning"
+        ]
+      },
+      "url": "./datasource-data/dd83a218-8303-42ce-80bb-a3ac82ac3745/tileset.json",
+      "extent": {
+        "coordinates": [
+          11.557617152723651,
+          48.14758298697959,
+          11.574096679418762,
+          48.153076162544636
+        ],
+        "projection": {
+          "type": "Projection",
+          "epsg": "EPSG:4326"
+        },
+        "type": "Extent"
+      },
+      "datasourceId": "dd83a218-8303-42ce-80bb-a3ac82ac3745",
+      "style": "shadow morning",
+      "tilesetOptions": {
+        "useSRGBColorFactors": true
+      },
+      "zIndex": 0
+    },
+    {
+      "type": "TMSLayer",
+      "name": "Noise_Analysis",
+      "url": "./datasource-data/4417bd65-930a-4165-8c06-de6c14ab9482/",
+      "extent": {
+        "coordinates": [
+          11.55612519141482,
+          48.14659064086926,
+          11.57529233908678,
+          48.15453256915844
+        ],
+        "projection": {
+          "type": "Projection",
+          "epsg": "EPSG:4326"
+        },
+        "type": "Extent"
+      },
+      "datasourceId": "4417bd65-930a-4165-8c06-de6c14ab9482",
+      "minLevel": 14,
+      "maxLevel": 16,
+      "format": "png",
+      "zIndex": 0
+    },
+    {
+      "type": "CesiumTilesetLayer",
+      "name": "TUM_Pedestrain_Network",
+      "properties": {
+        "availableStyles": [
+          "road"
+        ]
+      },
+      "url": "./datasource-data/f3ca391d-640a-44f8-993d-9a2e1c55317a/tileset.json",
+      "extent": {
+        "coordinates": [
+          11.557617152723651,
+          48.14208981141456,
+          11.579589797688019,
+          48.158569280813886
+        ],
+        "projection": {
+          "type": "Projection",
+          "epsg": "EPSG:4326"
+        },
+        "type": "Extent"
+      },
+      "datasourceId": "f3ca391d-640a-44f8-993d-9a2e1c55317a",
+      "style": "road",
+      "tilesetOptions": {
+        "useSRGBColorFactors": true
+      },
+      "zIndex": 0
+    },
+    {
+      "type": "TMSLayer",
+      "name": "NDVI_Analysis",
+      "url": "./datasource-data/540f386a-c9e5-45f8-aa02-c59b661956ec/",
+      "extent": {
+        "coordinates": [
+          11.56209489837647,
+          48.14701966708969,
+          11.57087877590906,
+          48.15273888443882
+        ],
+        "projection": {
+          "type": "Projection",
+          "epsg": "EPSG:4326"
+        },
+        "type": "Extent"
+      },
+      "datasourceId": "540f386a-c9e5-45f8-aa02-c59b661956ec",
+      "minLevel": 15,
+      "format": "png",
+      "zIndex": 0
+    },
+    {
+      "type": "TMSLayer",
+      "name": "Service_area",
+      "url": "./datasource-data/9bd29e7a-f436-4a6d-92f0-403cdb3a13c4/",
+      "extent": {
+        "coordinates": [
+          11.55760694776774,
+          48.14282498114672,
+          11.57970152482004,
+          48.1569655667385
+        ],
+        "projection": {
+          "type": "Projection",
+          "epsg": "EPSG:4326"
+        },
+        "type": "Extent"
+      },
+      "datasourceId": "9bd29e7a-f436-4a6d-92f0-403cdb3a13c4",
+      "minLevel": 13,
+      "maxLevel": 14,
+      "format": "png",
+      "zIndex": 0
+    },
+    {
+      "type": "CesiumTilesetLayer",
+      "name": "ShadowVolume_Afternoon",
+      "properties": {
+        "availableStyles": [
+          "shadow after"
+        ]
+      },
+      "url": "./datasource-data/077c93a8-4320-4fc5-af8c-31f2c15b7c2a/tileset.json",
+      "extent": {
+        "coordinates": [
+          11.56298404839064,
+          48.14758298697959,
+          11.574096679418762,
+          48.153076162544636
+        ],
+        "projection": {
+          "type": "Projection",
+          "epsg": "EPSG:4326"
+        },
+        "type": "Extent"
+      },
+      "datasourceId": "077c93a8-4320-4fc5-af8c-31f2c15b7c2a",
+      "style": "shadow after",
+      "tilesetOptions": {
+        "useSRGBColorFactors": true
+      },
+      "zIndex": 0
+    },
+    {
+      "type": "CesiumTilesetLayer",
+      "name": "TUM_Block_New",
+      "properties": {
+        "featureInfo": "BalloonFeatureInfoView(1)",
+        "availableStyles": [
+          "height"
+        ]
+      },
+      "activeOnStartup": true,
+      "url": "./datasource-data/4be45f22-4ed3-4b72-8e3d-0c95f3042724/tileset.json",
+      "extent": {
+        "coordinates": [
+          11.56298404839064,
+          48.14758298697959,
+          11.574096679418762,
+          48.153076162544636
+        ],
+        "projection": {
+          "type": "Projection",
+          "epsg": "EPSG:4326"
+        },
+        "type": "Extent"
+      },
+      "datasourceId": "4be45f22-4ed3-4b72-8e3d-0c95f3042724",
+      "tilesetOptions": {
+        "useSRGBColorFactors": true
+      },
+      "zIndex": 0
+    },
+    {
+      "type": "TMSLayer",
+      "name": "Slope_Analysis",
+      "url": "./datasource-data/067c6511-c97b-46e8-866e-5b259c4edd4e/",
+      "extent": {
+        "coordinates": [
+          11.55451893890467,
+          48.14824251517414,
+          11.58183304082159,
+          48.15783373430485
+        ],
+        "projection": {
+          "type": "Projection",
+          "epsg": "EPSG:4326"
+        },
+        "type": "Extent"
+      },
+      "datasourceId": "067c6511-c97b-46e8-866e-5b259c4edd4e",
+      "minLevel": 13,
+      "maxLevel": 16,
+      "format": "png",
+      "zIndex": 0
+    }
+  ],
+  "maps": [
+    {
+      "type": "OpenlayersMap",
+      "name": "OpenlayersMap"
+    },
+    {
+      "type": "CesiumMap",
+      "name": "CesiumMap"
+    }
+  ],
+  "obliqueCollections": [],
+  "plugins": [
+    {
+      "name": "@vcmap/viewshed",
+      "entry": "../plugins/@vcmap/viewshed/index.js?mapVersion=6.0.9"
+    },
+    {
+      "name": "@vcmap/shadow",
+      "entry": "../plugins/@vcmap/shadow/index.js?mapVersion=6.0.9"
+    },
+    {
+      "name": "@vcmap/line-of-sight",
+      "entry": "../plugins/@vcmap/line-of-sight/index.js?mapVersion=6.0.9"
+    },
+    {
+      "serviceUrl": "http://10.162.246.63:3033/",
+      "projectId": "cmdTur9aSrdzfZD2d",
+      "mapId": "Xqb3onkAAoJTXZjZy",
+      "name": "@vcmap/planning",
+      "entry": "../plugins/@vcmap/planning/index.js?mapVersion=6.0.9"
+    },
+    {
+      "name": "@vcmap/measurement",
+      "entry": "../plugins/@vcmap/measurement/index.js?mapVersion=6.0.9"
+    },
+    {
+      "name": "@vcmap/vcs-solar-balloon",
+      "entry": "../plugins/@vcmap/vcs-solar-balloon/index.js?mapVersion=6.0.9"
+    }
+  ],
+  "styles": [
+    {
+      "type": "DeclarativeStyleItem",
+      "name": "node",
+      "declarativeStyle": {
+        "color": "rgba(255, 0, 0, 1.0)",
+        "show": "true"
+      }
+    },
+    {
+      "type": "DeclarativeStyleItem",
+      "name": "shadow after",
+      "declarativeStyle": {
+        "color": "rgba(100, 200, 255, 0.7)",
+        "show": "true"
+      }
+    },
+    {
+      "type": "DeclarativeStyleItem",
+      "name": "road",
+      "declarativeStyle": {
+        "color": "rgba(0, 255, 0, 1.0)",
+        "show": "true"
+      }
+    },
+    {
+      "type": "DeclarativeStyleItem",
+      "name": "shadow morning",
+      "declarativeStyle": {
+        "color": "rgba(255, 165, 0, 0.7)",
+        "show": "true"
+      }
+    }
+  ],
+  "uiConfig": [
+    {
+      "name": "hideToolbox",
+      "value": false
+    },
+    {
+      "name": "primaryColor",
+      "value": "#29C3FF"
+    },
+    {
+      "name": "logo",
+      "value": "../app/assets/LOGO.jpg"
+    },
+    {
+      "name": "hideLegend",
+      "value": true
+    }
+  ],
+  "viewpoints": [
+    {
+      "type": "Viewpoint",
+      "name": "3D_View",
+      "distance": 618.2361345927069,
+      "cameraPosition": [
+        11.559170029107214,
+        48.14839917158516,
+        796.8804397120665
+      ],
+      "groundPosition": [
+        11.565901615842813,
+        48.15044119302199,
+        514.5641093661912
+      ],
+      "heading": 65.6123694577543,
+      "pitch": -27.173480353604663,
+      "roll": 0.0003753496815623175,
+      "animate": true,
+      "duration": 2
+    }
+  ],
+  "startingMapName": "OpenlayersMap",
+  "startingViewpointName": "3D_View"
+  
+}

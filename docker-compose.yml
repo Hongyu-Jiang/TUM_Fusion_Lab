@@ -1,0 +1,158 @@
+# Shared between local and server — reads values from .env
+# Local: docker compose up (auto-loads docker-compose.override.yml for ports)
+# Server: deployed via scripts/deploy.py (no override, Traefik handles routing)
+
+services:
+  web:
+    build: .
+    container_name: group02_web
+    image: group02_web:latest
+    networks:
+      - group02
+    restart: unless-stopped
+
+  backend:
+    build: ./backend
+    container_name: group02_backend
+    image: group02_backend:latest
+    restart: unless-stopped
+    environment:
+      - NEO4J_URI=bolt://neo4j:7687
+      - NEO4J_USER=${NEO4J_USER:-neo4j}
+      - NEO4J_PASSWORD=${NEO4J_PASSWORD:-22222222}
+      - OPENROUTER_API_KEY=${OPENROUTER_API_KEY}
+      - OPENROUTER_MODEL=${OPENROUTER_MODEL:-openai/gpt-4o-mini}
+      - ENVIRONMENT=${ENVIRONMENT:-development}
+      - LOG_LEVEL=${LOG_LEVEL:-INFO}
+      - CORS_ORIGINS=${CORS_ORIGINS:-}
+      - POSTGRES_HOST=postgis_db
+      - POSTGRES_PORT=5432
+      - POSTGRES_USER=${POSTGRES_USER:-postgres}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD:-my_postgres_password}
+      - POSTGRES_DB=${POSTGRES_DB:-rag_db}
+      - DATABASE_URL=postgresql://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-my_postgres_password}@postgis_db:5432/${POSTGRES_DB:-rag_db}
+    volumes:
+      - ./data:/data
+    depends_on:
+      neo4j:
+        condition: service_healthy
+      postgis_db:
+        condition: service_healthy
+    expose:
+      - "8000"
+    labels:
+      - 'traefik.enable=true'
+      - 'traefik.http.routers.group02-backend.rule=Host(`tulrgis-itbe-fl.srv.mwn.de`) && PathPrefix(`/group02/api`)'
+      - 'traefik.http.routers.group02-backend.entrypoints=websecure'
+      - 'traefik.http.routers.group02-backend.tls=true'
+      - 'traefik.http.routers.group02-backend.middlewares=group02-backend-strip'
+      - 'traefik.http.middlewares.group02-backend-strip.stripprefix.prefixes=/group02'
+      - 'traefik.http.services.group02-backend.loadbalancer.server.port=8000'
+      - 'traefik.docker.network=webproxy'
+    networks:
+      - webproxy
+      - group02
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-}
+        NEXT_PUBLIC_BASE_PATH: ${NEXT_PUBLIC_BASE_PATH:-}
+        NEXT_PUBLIC_CESIUM_ION_TOKEN: ${NEXT_PUBLIC_CESIUM_ION_TOKEN}
+        NEXT_PUBLIC_SPECKLE_PROJECT_ID: ${NEXT_PUBLIC_SPECKLE_PROJECT_ID}
+        NEXT_PUBLIC_SPECKLE_MODEL_IDS: ${NEXT_PUBLIC_SPECKLE_MODEL_IDS}
+        NEXT_PUBLIC_SPECKLE_TOKEN: ${NEXT_PUBLIC_SPECKLE_TOKEN}
+        NEXT_PUBLIC_GEMINI_API_KEY: ${NEXT_PUBLIC_GEMINI_API_KEY}
+    container_name: group02_frontend
+    image: group02_frontend:latest
+    restart: unless-stopped
+    expose:
+      - "3000"
+    labels:
+      - 'traefik.enable=true'
+      - 'traefik.http.routers.group02-frontend.rule=Host(`tulrgis-itbe-fl.srv.mwn.de`) && PathPrefix(`/group02`)'
+      - 'traefik.http.routers.group02-frontend.entrypoints=websecure'
+      - 'traefik.http.routers.group02-frontend.tls=true'
+      - 'traefik.http.services.group02-frontend.loadbalancer.server.port=3000'
+      - 'traefik.docker.network=webproxy'
+    networks:
+      - webproxy
+      - group02
+
+  neo4j:
+    container_name: group02_neo4j
+    image: neo4j:latest
+    environment:
+      - NEO4J_AUTH=${NEO4J_USER:-neo4j}/${NEO4J_PASSWORD:-22222222}
+      - NEO4J_apoc_export_file_enabled=true
+      - NEO4J_apoc_import_file_enabled=true
+      - NEO4J_apoc_import_file_use__neo4j__config=true
+      - NEO4J_PLUGINS=["apoc"]
+    volumes:
+      - neo4j_data:/data
+      - neo4j_logs:/logs
+      - neo4j_import:/var/lib/neo4j/import
+      - ./data/neo4j/plugins:/plugins
+    networks:
+      - group02
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost:7474"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  postgis_db:
+    container_name: group02_postgis
+    image: postgis/postgis:16-3.4
+    environment:
+      - POSTGRES_USER=${POSTGRES_USER:-postgres}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD:-my_postgres_password}
+      - POSTGRES_DB=${POSTGRES_DB:-rag_db}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./data/raw_gis/db_init:/docker-entrypoint-initdb.d
+    networks:
+      - group02
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d rag_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  etl:
+    build: ./etl
+    image: group02_etl:latest
+    environment:
+      - NEO4J_URI=bolt://neo4j:7687
+      - NEO4J_USER=${NEO4J_USER:-neo4j}
+      - NEO4J_PASSWORD=${NEO4J_PASSWORD:-22222222}
+      - DATABASE_URL=postgresql://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-my_postgres_password}@postgis_db:5432/${POSTGRES_DB:-rag_db}
+      - IFC_AS_BUILT_PATH=/data/raw_ifc/Hochvolthaus_As-Built.Gorup2.ifc
+      - IFC_PROPOSED_PATH=/data/raw_ifc/HochvoltNexus_Proposed-Design.Gorup2.ifc
+      - DOCS_DIR=/data/raw_docs
+      - OPENROUTER_API_KEY=${OPENROUTER_API_KEY}
+      - OPENROUTER_MODEL=${OPENROUTER_MODEL:-openai/gpt-4o-mini}
+    volumes:
+      - ./data:/data
+    depends_on:
+      neo4j:
+        condition: service_healthy
+      postgis_db:
+        condition: service_healthy
+    networks:
+      - group02
+
+networks:
+  group02:
+    driver: bridge
+  webproxy:
+    external: true
+
+volumes:
+  neo4j_data:
+  neo4j_logs:
+  neo4j_import:
+  postgres_data:

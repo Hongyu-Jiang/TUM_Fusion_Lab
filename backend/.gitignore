@@ -1,0 +1,24 @@
+# Python virtual environment (local development only)
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+
+# uv cache (not needed in Git)
+.uv_cache/
+
+# Environment variables (sensitive data)
+.env
+.env.local
+
+# IDE settings
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# CRITICAL: DO NOT IGNORE uv.lock
+# uv.lock ensures reproducible builds across team and Docker
+# It MUST be committed to Git
