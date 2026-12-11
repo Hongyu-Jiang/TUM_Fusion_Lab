@@ -1,0 +1,5 @@
+# PostGIS initialization scripts
+# Files here are auto-executed on first container startup (alphabetical order)
+#
+# To export existing data:
+#   docker exec fusionlab_postgis pg_dump -U postgres -d rag_db --no-owner --no-acl > data/postgis/init.sql

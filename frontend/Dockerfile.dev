@@ -1,0 +1,27 @@
+# Development Dockerfile with hot reload support
+FROM node:20-alpine
+
+WORKDIR /app
+
+# Install dependencies first (cached layer)
+COPY package.json package-lock.json* ./
+RUN npm install
+
+# Copy source code (will be overridden by volume mount)
+COPY . .
+
+# Accept build arguments for Next.js public environment variables
+ARG NEXT_PUBLIC_API_URL
+ARG NEXT_PUBLIC_SPECKLE_PROJECT_ID
+ARG NEXT_PUBLIC_SPECKLE_MODEL_IDS
+ARG NEXT_PUBLIC_SPECKLE_TOKEN
+
+ENV NEXT_PUBLIC_API_URL=${NEXT_PUBLIC_API_URL}
+ENV NEXT_PUBLIC_SPECKLE_PROJECT_ID=${NEXT_PUBLIC_SPECKLE_PROJECT_ID}
+ENV NEXT_PUBLIC_SPECKLE_MODEL_IDS=${NEXT_PUBLIC_SPECKLE_MODEL_IDS}
+ENV NEXT_PUBLIC_SPECKLE_TOKEN=${NEXT_PUBLIC_SPECKLE_TOKEN}
+
+EXPOSE 3000
+
+# Run Next.js in development mode with hot reload
+CMD ["npm", "run", "dev"]

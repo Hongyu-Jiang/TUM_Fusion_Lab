@@ -1,0 +1,134 @@
+@import "tailwindcss";
+
+/* 1. Main Color Tailwind v4 Theme */
+@theme {
+  --color-pink: #e20c8b;
+  --color-orange: #ff5b23;
+  --color-yellow: #f9d610;
+  --color-blue: #01adef;
+  --color-fusionBlue: #01adef;
+  --color-purple: #3a39ff;
+  --color-light-blue: #ade6ed;
+  --color-light-purple: #dcb8ff;
+  --color-black: #000000;
+  
+  /* Define font variable mappings */
+  --font-main: var(--font-space-grotesk);
+  --font-body: var(--font-inter);
+}
+
+/* 2. Reset and base settings */
+:root {
+  --background: #ffffff;
+  --foreground: #000000;
+}
+
+html {
+  scroll-behavior: auto; /* Let GSAP handle smooth scrolling */
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: 'Inter', sans-serif;
+  overflow-x: hidden;
+  /* Hide default cursor - uncomment if you want custom cursor */
+  /* cursor: none; */
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: #f1f1f1; }
+::-webkit-scrollbar-thumb { background: #ccc; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #01adef; }
+
+/* 3. Special animations (Keyframes) */
+@keyframes pulse {
+    0% { transform: translate(-50%, -50%) scale(1); opacity: 0.15; }
+    100% { transform: translate(-50%, -50%) scale(1.2); opacity: 0.3; }
+}
+
+@keyframes cursor-breath {
+    0% { transform: scale(1); opacity: 0.8; }
+    100% { transform: scale(3); opacity: 0; }
+}
+
+@keyframes fade-in {
+    0% { opacity: 0; transform: translateY(20px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+/* 4. Utilities */
+.glitch-title {
+    font-family: var(--font-main);
+    line-height: 0.5;
+    color: var(--color-black);
+    position: absolute; 
+    top: 150px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    text-align: center;
+    font-weight: 300;
+    z-index: 50; 
+    pointer-events: none;
+}
+
+.animate-fade-in {
+    animation: fade-in 0.8s ease-out forwards;
+}
+
+/* fusionBlue color utility class */
+.text-fusionBlue {
+    color: #01adef;
+}
+
+.bg-fusionBlue {
+    background-color: #01adef;
+}
+
+.border-fusionBlue {
+    border-color: #01adef;
+}
+
+/* Snap section for scroll snapping if needed */
+.snap-section {
+    scroll-snap-align: start;
+}
+
+/* Cesium Viewer Container Styles */
+.cesium-container-wrapper {
+    position: relative !important;
+}
+
+.cesium-container-wrapper > .cesium-viewer {
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    overflow: hidden !important;
+}
+
+.cesium-container-wrapper .cesium-viewer-cesiumWidgetContainer {
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+}
+
+.cesium-container-wrapper .cesium-widget {
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+}
+
+.cesium-container-wrapper .cesium-widget canvas {
+    width: 100% !important;
+    height: 100% !important;
+}

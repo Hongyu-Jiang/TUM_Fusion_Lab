@@ -1,0 +1,141 @@
+services:
+  neo4j:
+    image: neo4j:latest
+    ports:
+      - "7474:7474"
+      - "7687:7687"
+    environment:
+      - NEO4J_AUTH=${NEO4J_USER}/${NEO4J_PASSWORD}
+      - NEO4J_apoc_export_file_enabled=true
+      - NEO4J_apoc_import_file_enabled=true
+      - NEO4J_apoc_import_file_use__neo4j__config=true
+      - NEO4J_PLUGINS=["apoc"]
+    volumes:
+      - neo4j_data:/data
+      - neo4j_logs:/logs
+      - neo4j_import:/var/lib/neo4j/import
+      - ./data/neo4j/plugins:/plugins
+    networks:
+      - fusionlab-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost:7474"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  etl:
+    build: ./etl
+    environment:
+      - NEO4J_URI=bolt://neo4j:7687
+      - NEO4J_USER=${NEO4J_USER}
+      - NEO4J_PASSWORD=${NEO4J_PASSWORD}
+      - DB_HOST=postgis_db 
+      - DATABASE_URL=postgresql://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-postgres}@postgis_db:5432/${POSTGRES_DB:-gis_db}
+      - IFC_AS_BUILT_PATH=/data/raw_ifc/Hochvolthaus-As-Built.Group2.ifc
+      - IFC_PROPOSED_PATH=/data/raw_ifc/Hochvolthaus-Proposed.Group2.ifc
+      - DOCS_DIR=/data/raw_docs
+      - DOCUMENT_PROJECT_VERSION=${DOCUMENT_PROJECT_VERSION:-As-Built}
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - OPENROUTER_API_KEY=${OPENROUTER_API_KEY}
+      - OPENROUTER_MODEL=${OPENROUTER_MODEL:-mistralai/mistral-small-3.1-24b-instruct:free}
+    volumes:
+      - ./data:/data
+      - ./etl/src:/app/src
+    depends_on:
+      neo4j:
+        condition: service_healthy
+      postgis_db:
+        condition: service_healthy
+    networks:
+      - fusionlab-network
+    profiles:
+      - etl
+
+  backend:
+    build: ./backend
+    ports:
+      - "8000:8000"
+    environment:
+      - NEO4J_URI=bolt://neo4j:7687
+      - NEO4J_USER=${NEO4J_USER}
+      - NEO4J_PASSWORD=${NEO4J_PASSWORD}
+      - OPENROUTER_API_KEY=${OPENROUTER_API_KEY}
+      - OPENROUTER_MODEL=${OPENROUTER_MODEL}
+      - ENVIRONMENT=${ENVIRONMENT}
+      - LOG_LEVEL=${LOG_LEVEL}
+      - POSTGRES_HOST=postgis_db
+      - POSTGRES_PORT=5432
+      - POSTGRES_USER=${POSTGRES_USER:-postgres}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD:-postgres}
+      - POSTGRES_DB=${POSTGRES_DB:-gis_db}
+      - DATABASE_URL=postgresql://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-postgres}@postgis_db:5432/${POSTGRES_DB:-gis_db}
+    volumes:
+      - ./data:/data
+    depends_on:
+      neo4j:
+        condition: service_healthy
+      postgis_db:
+        condition: service_healthy
+    networks:
+      - fusionlab-network
+    restart: unless-stopped
+
+  postgis_db:
+    image: postgis/postgis:16-3.4
+    ports:
+      - "5432:5432"
+    environment:
+      - POSTGRES_USER=${POSTGRES_USER:-postgres}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD:-postgres}
+      - POSTGRES_DB=${POSTGRES_DB:-gis_db}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./data/raw_gis/db_init:/docker-entrypoint-initdb.d
+    networks:
+      - fusionlab-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-postgres} -d ${POSTGRES_DB:-gis_db}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile.dev
+      args:
+        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://backend:8000}
+        NEXT_PUBLIC_SPECKLE_PROJECT_ID: ${NEXT_PUBLIC_SPECKLE_PROJECT_ID}
+        NEXT_PUBLIC_SPECKLE_MODEL_IDS: ${NEXT_PUBLIC_SPECKLE_MODEL_IDS}
+        NEXT_PUBLIC_SPECKLE_TOKEN: ${NEXT_PUBLIC_SPECKLE_TOKEN}
+        NEXT_PUBLIC_CESIUM_ION_TOKEN: ${NEXT_PUBLIC_CESIUM_ION_TOKEN}
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./frontend/src:/app/src
+      - ./frontend/public:/app/public
+    environment:
+      - NODE_ENV=development
+      - WATCHPACK_POLLING=true
+      - NEXT_PUBLIC_API_URL=${NEXT_PUBLIC_API_URL:-http://backend:8000}
+      - NEXT_PUBLIC_SPECKLE_PROJECT_ID=${NEXT_PUBLIC_SPECKLE_PROJECT_ID}
+      - NEXT_PUBLIC_SPECKLE_MODEL_IDS=${NEXT_PUBLIC_SPECKLE_MODEL_IDS}
+      - NEXT_PUBLIC_SPECKLE_TOKEN=${NEXT_PUBLIC_SPECKLE_TOKEN}
+      - NEXT_PUBLIC_CESIUM_ION_TOKEN=${NEXT_PUBLIC_CESIUM_ION_TOKEN}
+    depends_on:
+      - backend
+    networks:
+      - fusionlab-network
+    restart: unless-stopped
+
+networks:
+  fusionlab-network:
+    driver: bridge
+
+volumes:
+  neo4j_data:
+  neo4j_logs:
+  neo4j_import:
+  postgres_data:

@@ -1,0 +1,3 @@
+*.jar !text !filter !merge !diff
+*.glb !text !filter !merge !diff
+*.webm !text !filter !merge !diff
