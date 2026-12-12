@@ -2,7 +2,7 @@
 
 This repository contains the work for **Fusion Lab** Winter Semester 2025/26, part of the MSc program in **Information Technologies for the Built Environment** at the **Technical University of Munich (TUM)**.
 
-**Demo video (2 min): [GIS question answering and VC Map city viewer](https://youtu.be/YY4GTzric5A)**
+**Demo video: [GIS question answering and VC Map city viewer](https://youtu.be/YY4GTzric5A)**
 
 > **About this public copy.** This is a public mirror of our team repository, which is hosted on the TUM/LRZ GitLab. It is published by Hongyu Jiang as a portfolio reference, with the commit history removed.
 > Large model files are not included: the two IFC building models (`data/raw_ifc/`), the 3D Tiles and VC Map tile datasets (`frontend/public/3dtiles/`, `frontend/public/vcs/app/datasource-data/`) and the full CityGML and Revit sources in `scripts/CityGML2IFC/`. The BIM pipeline and the 3D viewers need these files to run; the PostGIS/GIS part runs from `data/raw_gis/db_init/init.sql` as it is.
